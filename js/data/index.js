@@ -1,12 +1,13 @@
 (function () {
-  const version = "20260929-and-answer-fix";
+  const version = "20261214-mock-1";
   const files = [
     "2024-1.js",
     "2024-4.js",
     "2025-1.js",
     "2025-2.js",
     "2026-1.js",
-    "2026-2.js"
+    "2026-2.js",
+    "mock-1.js"
   ];
 
   const baseUrl = new URL(".", document.currentScript.src);

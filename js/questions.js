@@ -3,6 +3,8 @@ const questions = (window.questionBanks || []).flatMap((bank) =>
     ...question,
     year: bank.year,
     round: bank.round,
-    examTitle: bank.title
+    examTitle: bank.title,
+    examLabel: bank.label || `${bank.year}년 ${bank.round}회`,
+    isMock: Boolean(bank.mock)
   }))
 );

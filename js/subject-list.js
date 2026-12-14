@@ -12,7 +12,7 @@ function buildExamOptions() {
   const exams = Object.values(questions.reduce((acc, item) => {
     const key = `${item.year}-${item.round}`;
     if (!acc[key]) {
-      acc[key] = { year: item.year, round: item.round, count: 0 };
+      acc[key] = { year: item.year, round: item.round, label: item.examLabel, count: 0 };
     }
     acc[key].count += 1;
     return acc;
@@ -23,7 +23,7 @@ function buildExamOptions() {
 
   examSelect.innerHTML = exams.map((exam) => `
     <option value="${exam.year}-${exam.round}">
-      ${exam.year}년 ${String(exam.round).padStart(2, "0")}회 (${exam.count}문항)
+      ${exam.label} (${exam.count}문항)
     </option>
   `).join("");
 }

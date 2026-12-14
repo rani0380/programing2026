@@ -90,7 +90,7 @@ function escapeHtml(value) {
 
 function setTitle() {
   if (selectedYear && selectedRound) {
-    quizTitle.textContent = `${selectedYear}년 ${selectedRound}회`;
+    quizTitle.textContent = quizQuestions[0]?.examLabel || `${selectedYear}년 ${selectedRound}회`;
   } else if (selectedSubject) {
     quizTitle.textContent = selectedSubject;
   } else if (isMock) {
@@ -150,7 +150,7 @@ function renderQuestion() {
   questionCounter.textContent = `${currentIndex + 1} / ${quizQuestions.length}`;
   meterBar.style.width = `${progress}%`;
   subjectBadge.textContent = item.subject;
-  examBadge.textContent = `${item.year}년 ${item.round}회`;
+  examBadge.textContent = item.examLabel;
   questionText.textContent = item.question;
   if (item.image) {
     questionImage.innerHTML = `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt || "문제 그림")}" />`;

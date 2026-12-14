@@ -24,7 +24,7 @@ if (wrongList) {
     wrongList.innerHTML = saved.map((item) => `
       <article class="wrong-card">
         <div>
-          <span>${item.subject} · ${item.year}년 ${item.round}회</span>
+          <span>${item.subject} · ${item.examLabel || `${item.year}년 ${item.round}회`}</span>
           <h2>${item.question}</h2>
           <p>정답: ${item.answer + 1}번 ${item.choices[item.answer]}</p>
           <p>${item.explanation}</p>

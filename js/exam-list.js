@@ -28,7 +28,7 @@ function groupExams(items) {
   return items.reduce((acc, item) => {
     const key = `${item.year}-${item.round}`;
     if (!acc[key]) {
-      acc[key] = { year: item.year, round: item.round, count: 0, subjects: new Set() };
+      acc[key] = { year: item.year, round: item.round, label: item.examLabel, isMock: item.isMock, count: 0, subjects: new Set() };
     }
     acc[key].count += 1;
     acc[key].subjects.add(getDisplaySubject(item));
@@ -45,8 +45,8 @@ if (examList) {
   examList.innerHTML = grouped.map((exam) => `
     <article class="exam-card">
       <div>
-        <span class="exam-label">${exam.year}년 ${exam.round}회</span>
-        <h2>프로그래밍기능사 필기 CBT</h2>
+        <span class="exam-label">${exam.label}</span>
+        <h2>${exam.isMock ? "프로그래밍기능사 필기 모의고사 (기출 아님)" : "프로그래밍기능사 필기 CBT"}</h2>
         <p>${Array.from(exam.subjects).join(" · ")}</p>
       </div>
       <div class="exam-meta">
